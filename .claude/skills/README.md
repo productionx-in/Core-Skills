@@ -194,6 +194,20 @@ installed one (312 lines, 7 files); its `influencer-marketing` was longer but th
 installed version is wired into the marketing pack's cross-references, so
 replacing it would have stranded them.
 
+**[Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)** — not
+installed. Its `skills/graphify/` is Apache-2.0 and well engineered, but it is a
+thin driver for an external PyPI package (`graphifyy`), not a self-contained
+skill: Step 1 of its own SKILL.md installs a CLI via `uv`/`pipx`, requires Python
+3.11.5–3.14, and its `.claude-plugin/plugin.json` wires in a local MCP server
+(`graphify-mcp` via `uvx`). Every other skill in this collection is pure markdown
+or stdlib-only Python — none shells out to install anything. Its own skill body
+also repeatedly promotes "Graphify Cloud," a paid hosted product by the same
+author, including a sponsor link in the output it tells the agent to print —
+upsell content for a third-party commercial SaaS has no place running from
+inside Production X's own toolkit. Scope is also off: it is a codebase
+architecture mapper for developers, not brand, marketing, design, backend, or
+CRM work.
+
 ## Removed after audit
 
 Two skills were installed and then deliberately removed. Recorded here so they
